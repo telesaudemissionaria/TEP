@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TEP 2026">
+<meta name="theme-color" content="#0d1117">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230d1117'/><text y='.9em' font-size='80'>🫁</text></svg>">
+<title>TEP 2026</title>
+<style>
+:root{--bg:#0d1117;--bg2:#161b22;--bg3:#21262d;--border:#30363d;--text:#e6edf3;--text2:#8b949e;--text3:#6e7681;--red:#ff4757;--red-bg:rgba(255,71,87,.12);--orange:#ff6b35;--orange-bg:rgba(255,107,53,.12);--yellow:#ffd93d;--yellow-bg:rgba(255,217,61,.12);--green:#2ed573;--green-bg:rgba(46,213,115,.12);--blue:#1e90ff;--blue-bg:rgba(30,144,255,.12);--purple:#a29bfe;--purple-bg:rgba(162,155,254,.12)}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);width:100%;height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;color:var(--text);line-height:1.5;padding-bottom:4rem;min-height:100vh}
+.app{max-width:520px;margin:0 auto}
+.hdr{padding:1.25rem 1rem .75rem;border-bottom:1px solid var(--border)}
+.hr{display:flex;align-items:center;gap:.75rem;margin-bottom:.5rem}
+.hi{font-size:22px}.ht{font-size:19px;font-weight:700}.hs{font-size:11px;color:var(--text3)}
+.bd{display:inline-block;font-size:10px;padding:3px 8px;border-radius:4px;font-weight:700;border:1px solid;margin-right:5px}
+.nav{display:flex;overflow-x:auto;background:var(--bg);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
+.nav::-webkit-scrollbar{display:none}
+.nb{flex-shrink:0;background:none;border:none;border-bottom:2px solid transparent;padding:.75rem .85rem;color:var(--text2);cursor:pointer;font-size:12px;font-weight:600;transition:all .2s;white-space:nowrap}
+.nb:hover{color:var(--text)}.nb.on{color:var(--blue);border-bottom-color:var(--blue)}
+.sc{display:none;padding:1.1rem 1rem;animation:fi .25s ease}.sc.on{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.al{padding:.85rem 1rem;border-radius:8px;margin-bottom:1rem;border:1px solid;font-size:13px;line-height:1.6}
+.al-blue{background:var(--blue-bg);border-color:rgba(30,144,255,.3);color:#6ab4ff}
+.al-red{background:var(--red-bg);border-color:rgba(255,71,87,.3);color:#ff8a94}
+.al-yellow{background:var(--yellow-bg);border-color:rgba(255,217,61,.3);color:#ffd93d}
+.alt{font-weight:700;margin-bottom:.25rem}
+.cd{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:1rem;margin-bottom:1rem}
+.cdt{font-size:14px;font-weight:700;margin-bottom:.8rem}
+.ci{display:flex;align-items:center;gap:.6rem;padding:.7rem;border:1px solid var(--border);border-radius:8px;cursor:pointer;transition:all .15s;background:var(--bg3);margin-bottom:.4rem}
+.ci:hover{border-color:var(--blue)}.ci.ck{border-color:var(--blue);background:var(--blue-bg)}
+.ci input{width:16px;height:16px;accent-color:var(--blue);cursor:pointer;flex-shrink:0}
+.cl{flex:1;font-size:13px;cursor:pointer}
+.pt{background:var(--bg);border:1px solid var(--border);padding:2px 6px;border-radius:3px;font-size:11px;font-weight:700;color:var(--blue);flex-shrink:0}
+.sb{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:1rem;text-align:center;margin:1rem 0}
+.sv{font-size:40px;font-weight:700;color:var(--blue);line-height:1}
+.su{font-size:11px;color:var(--text3);margin-top:.25rem}
+.rs{border-radius:8px;padding:.9rem;margin:.7rem 0;border-left:4px solid;font-size:13px;line-height:1.6}
+.rs-g{background:var(--green-bg);border-left-color:var(--green)}
+.rs-y{background:var(--yellow-bg);border-left-color:var(--yellow)}
+.rs-r{background:var(--red-bg);border-left-color:var(--red)}
+.rst{font-weight:700;font-size:13px;margin-bottom:.3rem}
+.ir{display:flex;gap:.5rem;align-items:flex-end;margin-bottom:.8rem;flex-wrap:wrap}
+.ig{flex:1;min-width:70px}
+.il{font-size:10px;color:var(--text3);font-weight:700;text-transform:uppercase;margin-bottom:.3rem;display:block}
+.if{width:100%;background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:.6rem;border-radius:7px;font-size:15px;font-family:inherit}
+.if:focus{outline:none;border-color:var(--blue)}
+.iu{font-size:12px;color:var(--text3);flex-shrink:0}
+.btn{width:100%;padding:.8rem;border-radius:8px;border:none;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;margin-top:.6rem;font-family:inherit;background:var(--blue);color:#fff}
+.btn:active{opacity:.85}
+.dv{height:1px;background:var(--border);margin:.9rem 0}
+.st{font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.6rem}
+.sv-card{border-radius:8px;padding:.9rem;border:1px solid;margin-bottom:.6rem}
+.sv-s{background:var(--orange-bg);border-color:rgba(255,107,53,.35)}
+.sv-l{background:var(--green-bg);border-color:rgba(46,213,115,.35)}
+.svg{font-weight:700;font-size:13px;margin-bottom:.25rem}
+.sv-s .svg{color:var(--orange)}.sv-l .svg{color:var(--green)}
+.svc{font-size:12px;color:var(--text2);line-height:1.6;margin-bottom:.4rem}
+.ft{padding:1.2rem 1rem;text-align:center;border-top:1px solid var(--border);margin-top:1.2rem;font-size:10px;color:var(--text3);line-height:1.7}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="hdr">
+  <div class="hr"><span class="hi">🫁</span><div><div class="ht">TEP 2026</div><div class="hs">Algoritmo de Emergencia · Offline</div></div></div>
+  <span class="bd" style="background:var(--green-bg);color:var(--green);border-color:rgba(46,213,115,.25)">✓ OFFLINE</span>
+  <span class="bd" style="background:var(--blue-bg);color:var(--blue);border-color:rgba(30,144,255,.25)">PWA</span>
+</div>
+<nav class="nav">
+  <button class="nb on" onclick="go('wells')">1 Wells</button>
+  <button class="nb" onclick="go('perc')">2 PERC</button>
+  <button class="nb" onclick="go('ddimero')">3 D-dím</button>
+  <button class="nb" onclick="go('grav')">4 Grav</button>
+  <button class="nb" onclick="go('enox')">5 Enox</button>
+  <button class="nb" onclick="go('contra')">6 Contra</button>
+  <button class="nb" onclick="go('upa')">7 UPA</button>
+</nav>
+
+<div id="wells" class="sc on">
+  <div class="al al-blue"><div class="alt">Escore Wells</div>Probabilidad pre-test para TEP</div>
+  <div class="cd">
+    <div class="cdt">Criterios</div>
+    <div class="ci" onclick="tw('tvp',this)"><input type="checkbox" id="w-tvp"><label class="cl" for="w-tvp">Signos TVP (edema, dolor)</label><span class="pt">+3</span></div>
+    <div class="ci" onclick="tw('hd',this)"><input type="checkbox" id="w-hd"><label class="cl" for="w-hd">TEP diagnóstico más probable</label><span class="pt">+3</span></div>
+    <div class="ci" onclick="tw('fc',this)"><input type="checkbox" id="w-fc"><label class="cl" for="w-fc">FC >100 bpm</label><span class="pt">+1.5</span></div>
+    <div class="ci" onclick="tw('imob',this)"><input type="checkbox" id="w-imob"><label class="cl" for="w-imob">Inmovilización/cirugía <4 sem</label><span class="pt">+1.5</span></div>
+    <div class="ci" onclick="tw('prev',this)"><input type="checkbox" id="w-prev"><label class="cl" for="w-prev">TVP o TEP previos</label><span class="pt">+1.5</span></div>
+    <div class="ci" onclick="tw('hemop',this)"><input type="checkbox" id="w-hemop"><label class="cl" for="w-hemop">Hemoptisis</label><span class="pt">+1</span></div>
+    <div class="ci" onclick="tw('cancer',this)"><input type="checkbox" id="w-cancer"><label class="cl" for="w-cancer">Cáncer activo</label><span class="pt">+1</span></div>
+  </div>
+  <div class="sb"><div class="su">Puntuación</div><div class="sv" id="w-score">0</div></div>
+  <div id="w-res" class="rs rs-g"><div class="rst">Baja probabilidad</div><div>0-1 pts → PERC</div></div>
+  <button class="btn" onclick="go('perc')">Siguiente →</button>
+</div>
+
+<div id="perc" class="sc">
+  <div class="al al-blue"><div class="alt">Regla PERC</div>8/8 = exclusión TEP (~2%)</div>
+  <div class="cd">
+    <div class="cdt">Todos presentes = excluye TEP</div>
+    <div class="ci" onclick="tp('edad',this)"><input type="checkbox" id="p-edad"><label class="cl" for="p-edad">Edad <50 años</label></div>
+    <div class="ci" onclick="tp('fc2',this)"><input type="checkbox" id="p-fc2"><label class="cl" for="p-fc2">FC <100 bpm</label></div>
+    <div class="ci" onclick="tp('sat',this)"><input type="checkbox" id="p-sat"><label class="cl" for="p-sat">SatO₂ ≥95%</label></div>
+    <div class="ci" onclick="tp('hem2',this)"><input type="checkbox" id="p-hem2"><label class="cl" for="p-hem2">SIN hemoptisis</label></div>
+    <div class="ci" onclick="tp('est',this)"><input type="checkbox" id="p-est"><label class="cl" for="p-est">SIN estrógeno</label></div>
+    <div class="ci" onclick="tp('hist',this)"><input type="checkbox" id="p-hist"><label class="cl" for="p-hist">SIN antecedentes TVP/TEP</label></div>
+    <div class="ci" onclick="tp('ede',this)"><input type="checkbox" id="p-ede"><label class="cl" for="p-ede">SIN edema unilateral MMII</label></div>
+    <div class="ci" onclick="tp('cir',this)"><input type="checkbox" id="p-cir"><label class="cl" for="p-cir">SIN cirugía/trauma <4 sem</label></div>
+  </div>
+  <div id="p-res" class="rs rs-y"><div class="rst">Completa los criterios</div></div>
+  <button class="btn" onclick="go('ddimero')">Siguiente →</button>
+</div>
+
+<div id="ddimero" class="sc">
+  <div class="al al-blue"><div class="alt">D-dímero + YEARS</div>Solo si Wells 2-6 o PERC positivo</div>
+  <div class="cd">
+    <div class="cdt">Datos</div>
+    <div class="ir">
+      <div class="ig"><label class="il">Edad</label><input type="number" id="d-edad" class="if" placeholder="65" oninput="uDD()"></div>
+      <span class="iu">años</span>
+      <div class="ig"><label class="il">D-dím</label><input type="number" id="d-val" class="if" placeholder="450" oninput="uDD()"></div>
+      <span class="iu">ng/mL</span>
+    </div>
+    <div class="st">Criterios YEARS</div>
+    <div class="ci" onclick="ty('tv2',this)"><input type="checkbox" id="y-tv2"><label class="cl" for="y-tv2">Signos TVP</label></div>
+    <div class="ci" onclick="ty('hm3',this)"><input type="checkbox" id="y-hm3"><label class="cl" for="y-hm3">Hemoptisis</label></div>
+    <div class="ci" onclick="ty('hd2',this)"><input type="checkbox" id="y-hd2"><label class="cl" for="y-hd2">TEP diagnóstico principal</label></div>
+  </div>
+  <div class="sb"><div class="su">Punto de corte</div><div class="sv" id="d-cut">500</div><div class="su">ng/mL</div></div>
+  <div id="d-res" class="rs rs-y"><div class="rst">Ingresa datos</div></div>
+  <button class="btn" onclick="go('grav')">Siguiente →</button>
+</div>
+
+<div id="grav" class="sc">
+  <div class="al al-red"><div class="alt">🔴 Red Flags TEP Masivo</div>≥1 = protocolo urgente</div>
+  <div class="cd">
+    <div class="cdt">Inestabilidad Hemodinámica</div>
+    <div class="ci" onclick="tg('ps',this)"><input type="checkbox" id="g-ps"><label class="cl" for="g-ps">PA sistólica <90 o caída ≥40</label></div>
+    <div class="ci" onclick="tg('sh',this)"><input type="checkbox" id="g-sh"><label class="cl" for="g-sh">Signos de shock</label></div>
+    <div class="ci" onclick="tg('rcp',this)"><input type="checkbox" id="g-rcp"><label class="cl" for="g-rcp">Paro cardiorrespiratorio</label></div>
+    <div class="ci" onclick="tg('sy',this)"><input type="checkbox" id="g-sy"><label class="cl" for="g-sy">Síncope + desaturación</label></div>
+  </div>
+  <div id="g-mas" style="display:none" class="rs rs-r">
+    <div class="rst">🚨 TEP MASIVO</div>
+    <div><strong>Alteplase 100mg IV en 2h<br>Norepinefrina 0.1-0.5 mcg/kg/min<br>HNF 80 UI/kg + 18 UI/kg/h<br>→ UTI AHORA</strong></div>
+  </div>
+  <div class="dv"></div>
+  <div class="st">Si estable</div>
+  <div class="sv-card sv-s"><div class="svg">⚠ Submasivo</div><div class="svc">Disfunción VD + troponina ↑ → Hospitalizar</div></div>
+  <div class="sv-card sv-l"><div class="svg">✓ Bajo riesgo</div><div class="svc">Sin disfunción VD → Anticoagular</div></div>
+  <button class="btn" onclick="go('enox')">Siguiente →</button>
+</div>
+
+<div id="enox" class="sc">
+  <div class="al" style="background:var(--purple-bg);border-color:rgba(162,155,254,.3);color:#c5beff"><div class="alt">Calculadora Enoxaparina</div></div>
+  <div class="cd">
+    <div class="ir">
+      <div class="ig"><label class="il">Peso</label><input type="number" id="e-pes" class="if" placeholder="70" oninput="cEnox()"></div>
+      <span class="iu">kg</span>
+      <div class="ig"><label class="il">ClCr</label><input type="number" id="e-cr" class="if" placeholder="60" oninput="cEnox()"></div>
+      <span class="iu">mL/min</span>
+    </div>
+  </div>
+  <div id="e-res" style="display:none;background:var(--purple-bg);border:1px solid rgba(162,155,254,.3);border-radius:10px;padding:1rem;margin:1rem 0">
+    <div style="font-size:10px;color:var(--purple);font-weight:700;text-transform:uppercase;margin-bottom:.35rem">Dosis</div>
+    <div style="font-size:32px;font-weight:700;color:var(--purple)"><span id="e-dose">—</span><span style="font-size:13px;margin-left:3px">mg SC</span></div>
+    <div style="font-size:12px;color:var(--text2);margin-top:.6rem;line-height:1.6" id="e-det"></div>
+  </div>
+  <button class="btn" onclick="go('contra')">Siguiente →</button>
+</div>
+
+<div id="contra" class="sc">
+  <div class="al al-red"><div class="alt">⚠ Contraindicaciones Absolutas</div>Verificar ANTES anticoagular</div>
+  <div class="cd">
+    <div class="ci"><input type="checkbox"><label class="cl" style="cursor:pointer">Sangrado activo no controlado</label></div>
+    <div class="ci"><input type="checkbox"><label class="cl" style="cursor:pointer">AVC hemorrágico <3 meses</label></div>
+    <div class="ci"><input type="checkbox"><label class="cl" style="cursor:pointer">Plaquetas <50.000</label></div>
+    <div class="ci"><input type="checkbox"><label class="cl" style="cursor:pointer">Neurocirugía <1 semana</label></div>
+  </div>
+  <button class="btn" onclick="go('upa')">Siguiente →</button>
+</div>
+
+<div id="upa" class="sc">
+  <div class="al al-yellow"><div class="alt">⚡ Protocolo UPA</div>Sin D-dímero / Sin Angio</div>
+  <div class="cd">
+    <div style="padding:.7rem;margin-bottom:.5rem;border-left:3px solid var(--blue);background:var(--bg3);font-size:13px;color:var(--text2)"><strong style="color:var(--text)">Wells >6:</strong> NO alta. Enoxaparina 1mg/kg c/12h. Trasladar.</div>
+    <div style="padding:.7rem;margin-bottom:.5rem;border-left:3px solid var(--blue);background:var(--bg3);font-size:13px;color:var(--text2)"><strong style="color:var(--text)">Wells 2-6:</strong> NO alta. Trasladar o Enoxaparina empírica.</div>
+    <div style="padding:.7rem;border-left:3px solid var(--green);background:var(--bg3);font-size:13px;color:var(--text2)"><strong style="color:var(--text)">Wells 0-1 + PERC 8/8:</strong> ALTA SEGURA (~2%). Documentar.</div>
+  </div>
+  <button class="btn" onclick="rst()" style="background:var(--text2);color:var(--bg)">↻ Resetear</button>
+</div>
+
+<div class="ft">TEP Emergencia 2026 · Dr. Samuel Pereira Silva · ESC/AHA 2026</div>
+</div>
+
+<script>
+const W={tvp:0,hd:0,fc:0,imob:0,prev:0,hemop:0,cancer:0};
+const WV={tvp:3,hd:3,fc:1.5,imob:1.5,prev:1.5,hemop:1,cancer:1};
+const P={edad:0,fc2:0,sat:0,hem2:0,est:0,hist:0,ede:0,cir:0};
+const Y={tv2:0,hm3:0,hd2:0};
+const G={ps:0,sh:0,rcp:0,sy:0};
+function go(id){
+  document.querySelectorAll('.sc').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  const idx=['wells','perc','ddimero','grav','enox','contra','upa'].indexOf(id);
+  if(idx>=0)document.querySelectorAll('.nb')[idx].classList.add('on');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function tw(k,el){W[k]=W[k]?0:1;el.querySelector('input').checked=W[k];el.classList.toggle('ck',W[k]);
+  const s=Object.keys(WV).reduce((a,k)=>W[k]?a+WV[k]:a,0),r=Math.round(s*10)/10;
+  document.getElementById('w-score').textContent=r;
+  const b=document.getElementById('w-res');
+  if(s<=1){b.className='rs rs-g';b.innerHTML='<div class="rst">✓ Baja (<15%)</div><div>'+r+' pts → PERC</div>';}
+  else if(s<=6){b.className='rs rs-y';b.innerHTML='<div class="rst">⚠ Moderada (15-50%)</div><div>'+r+' pts → D-dímero</div>';}
+  else{b.className='rs rs-r';b.innerHTML='<div class="rst">🔴 Alta (>50%)</div><div>'+r+' pts → ANGIO-TC + Anticoagular</div>';}
+}
+function tp(k,el){P[k]=P[k]?0:1;el.querySelector('input').checked=P[k];el.classList.toggle('ck',P[k]);
+  const all=Object.values(P).every(v=>v),n=Object.values(P).filter(v=>v).length;
+  const b=document.getElementById('p-res');
+  if(all){b.className='rs rs-g';b.innerHTML='<div class="rst">✓ PERC COMPLETO (8/8)</div><div>Excluye TEP (~2%) — Alta segura</div>';}
+  else{b.className='rs rs-y';b.innerHTML='<div class="rst">⚠ PERC Positivo ('+n+'/8)</div><div>Falta criterio → D-dímero obligatorio</div>';}
+}
+function ty(k,el){Y[k]=Y[k]?0:1;el.querySelector('input').checked=Y[k];el.classList.toggle('ck',Y[k]);uDD();}
+function uDD(){
+  const edad=parseInt(document.getElementById('d-edad').value)||0;
+  const val=parseInt(document.getElementById('d-val').value)||0;
+  const yP=Object.values(Y).some(v=>v);
+  const cut=yP?500:(edad>=50?edad*10:1000);
+  document.getElementById('d-cut').textContent=cut;
+  const b=document.getElementById('d-res');
+  if(!val){b.className='rs rs-y';b.innerHTML='<div class="rst">Ingresa datos</div>';return;}
+  if(val<cut){b.className='rs rs-g';b.innerHTML='<div class="rst">✓ NEGATIVO</div><div>'+val+' < '+cut+' → Excluye TEP</div>';}
+  else{b.className='rs rs-r';b.innerHTML='<div class="rst">🔴 POSITIVO</div><div>'+val+' ≥ '+cut+' → ANGIO-TC + Anticoagular</div>';}
+}
+function tg(k,el){G[k]=G[k]?0:1;el.querySelector('input').checked=G[k];el.classList.toggle('ck',G[k]);
+  document.getElementById('g-mas').style.display=Object.values(G).some(v=>v)?'block':'none';}
+function cEnox(){
+  const p=parseFloat(document.getElementById('e-pes').value)||0;
+  const cr=parseFloat(document.getElementById('e-cr').value)||999;
+  if(!p){document.getElementById('e-res').style.display='none';return;}
+  document.getElementById('e-res').style.display='block';
+  if(cr<15){document.getElementById('e-dose').textContent='—';
+    document.getElementById('e-det').innerHTML='<strong style="color:var(--red)">⚠ ClCr <15: NO Enoxaparina. HNF 80UI/kg + 18UI/kg/h IV</strong>';return;}
+  const dose=Math.min(p,150),int=cr<30?'c/24h':'c/12h';
+  document.getElementById('e-dose').textContent=Math.round(dose);
+  document.getElementById('e-det').innerHTML=Math.round(dose)+' mg SC '+int+(cr<30?'<br>⚠ ClCr 15-29: intervalo 24h':'')+(p>100?'<br>⚠ Obesidad: máx 150mg':'')+'<br><span style="color:var(--text3)">Duración: mín. 5 días</span>';
+}
+function rst(){
+  [W,P,Y,G].forEach(o=>Object.keys(o).forEach(k=>o[k]=0));
+  document.querySelectorAll('input[type=checkbox]').forEach(e=>e.checked=false);
+  document.querySelectorAll('.ci').forEach(e=>e.classList.remove('ck'));
+  ['d-edad','d-val','e-pes','e-cr'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  document.getElementById('e-res').style.display='none';
+  document.getElementById('g-mas').style.display='none';
+  document.getElementById('w-score').textContent='0';
+  document.getElementById('d-cut').textContent='500';
+  go('wells');
+}
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
